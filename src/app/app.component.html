@@ -1,0 +1,90 @@
+<div class="app-wrapper">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <span class="logo-mark">⬡</span>
+      <div>
+        <h1 class="app-title">TaskManager</h1>
+        <span class="app-subtitle">Gestiona tus prioridades</span>
+      </div>
+    </div>
+
+    <!-- Counters -->
+    <div class="counters">
+      <div class="counter">
+        <span class="counter-value">{{ totalTasks }}</span>
+        <span class="counter-label">Total</span>
+      </div>
+      <div class="counter counter-pending">
+        <span class="counter-value">{{ pendingTasks }}</span>
+        <span class="counter-label">Pendientes</span>
+      </div>
+      <div class="counter counter-done">
+        <span class="counter-value">{{ completedTasks }}</span>
+        <span class="counter-label">Completadas</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="main-layout">
+
+    <!-- Sidebar: Form -->
+    <aside class="sidebar">
+      <app-task-form (taskCreated)="onTaskCreated($event)"></app-task-form>
+    </aside>
+
+    <!-- Content: Filters + List -->
+    <main class="content">
+
+      <!-- Controls -->
+      <div class="controls-bar">
+        <div class="filter-group">
+          <button
+            *ngFor="let f of filters"
+            class="btn-control"
+            [class.active]="activeFilter === f.value"
+            (click)="setFilter(f.value)"
+          >
+            {{ f.label }}
+          </button>
+        </div>
+
+        <div class="sort-group">
+          <span class="sort-label">Ordenar:</span>
+          <button
+            class="btn-control"
+            [class.active]="activeSort === 'prioridad'"
+            (click)="setSort('prioridad')"
+          >
+            ▲ Prioridad
+          </button>
+          <button
+            class="btn-control"
+            [class.active]="activeSort === 'estado'"
+            (click)="setSort('estado')"
+          >
+            ● Estado
+          </button>
+        </div>
+      </div>
+
+      <!-- Task count for current filter -->
+      <p class="list-meta">
+        {{ filteredTasks.length }} tarea{{ filteredTasks.length !== 1 ? 's' : '' }}
+        <span *ngIf="activeFilter !== 'todas'">· {{ activeFilter }}</span>
+      </p>
+
+      <!-- Task List -->
+      <app-task-list
+        [tasks]="filteredTasks"
+        (taskDeleted)="onTaskDeleted($event)"
+        (taskCompleted)="onTaskCompleted($event)"
+      ></app-task-list>
+
+    </main>
+
+  </div>
+
+</div>

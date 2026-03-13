@@ -1,0 +1,58 @@
+/* ─── Google Fonts ───────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap');
+
+/* ─── Design Tokens ──────────────────────────────────────────────────────── */
+:root {
+  /* Palette — Dark slate theme */
+  --bg:           #0f1117;
+  --surface:      #171b25;
+  --border:       #252a38;
+  --input-bg:     #1e2330;
+
+  --text-primary: #edf0f7;
+  --text-muted:   #7a8099;
+
+  --accent:       #c8f060;
+  --accent-glow:  rgba(200, 240, 96, 0.18);
+
+  /* Priority colors */
+  --alta:         #ff6b6b;
+  --alta-bg:      rgba(255,107,107,0.12);
+
+  --media:        #ffa94d;
+  --media-bg:     rgba(255,169,77,0.12);
+
+  --baja:         #69db7c;
+  --baja-bg:      rgba(105,219,124,0.12);
+}
+
+/* ─── Reset ──────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  /* Subtle grid texture */
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-attachment: fixed;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }

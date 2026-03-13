@@ -1,0 +1,49 @@
+<div class="form-card">
+  <div class="form-header">
+    <span class="form-icon">✦</span>
+    <h2>Nueva Tarea</h2>
+  </div>
+
+  <form (ngSubmit)="onSubmit()" #taskForm="ngForm">
+
+    <div class="field-group">
+      <label for="title">Título</label>
+      <input
+        id="title"
+        type="text"
+        [(ngModel)]="title"
+        name="title"
+        placeholder="¿Qué necesitas hacer?"
+        required
+        autocomplete="off"
+      />
+    </div>
+
+    <div class="field-group">
+      <label for="description">Descripción</label>
+      <textarea
+        id="description"
+        [(ngModel)]="description"
+        name="description"
+        placeholder="Detalla un poco más..."
+        rows="3"
+      ></textarea>
+    </div>
+
+    <div class="field-group">
+      <label for="priority">Prioridad</label>
+      <div class="select-wrapper">
+        <select id="priority" [(ngModel)]="priority" name="priority">
+          <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
+        </select>
+        <span class="select-arrow">▾</span>
+      </div>
+    </div>
+
+    <button type="submit" class="btn-submit" [disabled]="!title.trim()">
+      <span>Agregar Tarea</span>
+      <span class="btn-icon">→</span>
+    </button>
+
+  </form>
+</div>

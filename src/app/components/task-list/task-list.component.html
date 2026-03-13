@@ -1,0 +1,53 @@
+<div class="task-list-container">
+
+  <div *ngIf="tasks.length === 0" class="empty-state">
+    <div class="empty-icon">◎</div>
+    <p>No hay tareas aquí</p>
+    <span>Agrega una nueva tarea para comenzar</span>
+  </div>
+
+  <div
+    *ngFor="let task of tasks"
+    class="task-card"
+    [class.task-completed]="task.completed"
+    [class]="'task-card ' + getPriorityClass(task.priority) + (task.completed ? ' task-completed' : '')"
+  >
+    <div class="task-card-header">
+      <div class="priority-badge" [class]="getPriorityClass(task.priority)">
+        <span class="priority-icon">{{ getPriorityIcon(task.priority) }}</span>
+        <span>{{ task.priority }}</span>
+      </div>
+      <div class="task-actions">
+        <button
+          class="btn-action btn-complete"
+          [class.is-done]="task.completed"
+          (click)="onToggleComplete(task.id)"
+          [title]="task.completed ? 'Marcar como pendiente' : 'Marcar como completada'"
+        >
+          {{ task.completed ? '✓' : '○' }}
+        </button>
+        <button
+          class="btn-action btn-delete"
+          (click)="onDelete(task.id)"
+          title="Eliminar tarea"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <div class="task-body">
+      <h3 class="task-title">{{ task.title }}</h3>
+      <p class="task-description" *ngIf="task.description">{{ task.description }}</p>
+    </div>
+
+    <div class="task-footer">
+      <span class="status-badge" [class.status-done]="task.completed">
+        {{ task.completed ? 'Completada' : 'Pendiente' }}
+      </span>
+      <span class="task-id">#{{ task.id }}</span>
+    </div>
+
+  </div>
+
+</div>
